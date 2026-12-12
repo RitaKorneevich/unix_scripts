@@ -1,0 +1,18 @@
+#!/bin/bash
+for arg in "$@"; do
+	if [[ "$arg" == "--" ]]; then
+		shift
+		break
+	elif [[ "$arg" == "-a" || "$arg" == "-b" ]]; then
+		echo "Option found: $arg"
+	elif [[ "$arg" == -* ]]; then
+		echo "Error: Unsupported options $arg" >&2
+		exit 1
+	else
+		echo "Argument: $arg"
+	fi
+	shift
+done
+for arg in "$@"; do
+	echo "Argument after --: $arg"
+done
